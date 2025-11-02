@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementation Plan - Saibai Island Energy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        nav {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        nav li {
+            margin: 0 10px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .timeline-overview {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .timeline-overview h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .duration-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .phase-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-top: 4px solid #667eea;
+        }
+        
+        .phase-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+        
+        .phase-card h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .phase-duration {
+            color: #667eea;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+        
+        .content-section {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #1e3c72;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin: 20px 0 12px 0;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe6b3 100%);
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        ul {
+            margin: 12px 0 12px 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+            font-size: 0.95rem;
+        }
+        
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-nav {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin: 15px 8px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="project-details.html">Project Details</a></li>
+            <li><a href="background.html">Background</a></li>
+            <li><a href="problem.html">Problem & Criteria</a></li>
+            <li><a href="solutions.html">Design Solutions</a></li>
+            <li><a href="design.html">Design</a></li>
+            <li><a href="implementation.html" class="active">Implementation</a></li>
+            <li><a href="costs.html">Costs</a></li>
+            <li><a href="team.html">Team</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <h1>Implementation Plan</h1>
+        <p>Phased approach prioritizing community engagement</p>
+    </div>
+
+    <div class="container">
+        <div class="timeline-overview">
+            <h2>Implementation Timeline</h2>
+            <div class="duration-badge">18 Months</div>
+            <p style="margin-top: 15px;">From consultation to operational handover</p>
+        </div>
+
+        <div class="phase-grid">
+            <div class="phase-card">
+                <div class="phase-number">1</div>
+                <h3>Community Engagement</h3>
+                <div class="phase-duration">Months 1-3</div>
+                <p>FPIC process, site selection, partnership agreements</p>
+            </div>
+
+            <div class="phase-card">
+                <div class="phase-number">2</div>
+                <h3>Infrastructure Deployment</h3>
+                <div class="phase-duration">Months 4-10</div>
+                <p>Procurement, construction during dry season</p>
+            </div>
+
+            <div class="phase-card">
+                <div class="phase-number">3</div>
+                <h3>Commissioning & Training</h3>
+                <div class="phase-duration">Months 9-13</div>
+                <p>System testing, Certificate III training</p>
+            </div>
+
+            <div class="phase-card">
+                <div class="phase-number">4</div>
+                <h3>Monitoring & Handover</h3>
+                <div class="phase-duration">Months 14-18</div>
+                <p>Performance validation, certification</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Phase 1: Community Engagement (Months 1-3)</h2>
+            
+            <p><strong>Month 1:</strong> Present proposal to Torres Strait Island Regional Council. Meet Traditional Owners and elders, provide accessible materials, allow questions and concerns, identify community representatives.</p>
+            
+            <p><strong>Month 2:</strong> Traditional Owners visit potential solar sites, select three locations from five options. Technical team conducts site surveys. Refine design based on community feedback.</p>
+            
+            <p><strong>Month 3:</strong> Formalize partnership agreement documenting decision-making and ownership. Recruit seven community members for training. Traditional Owners provide formal written consent. Secure environmental, biosecurity, electrical approvals.</p>
+            
+            <div class="highlight-box">
+                <p><strong>Critical Principle:</strong> Decision-making power rests with Traditional Owners and community. Project team provides information and responds to community direction—not imposing solutions.</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Phase 2: Infrastructure Deployment (Months 4-10)</h2>
+            
+            <h3>Procurement & Logistics (Months 4-5)</h3>
+            <ul>
+                <li>Order solar panels (8-week lead time)</li>
+                <li>Order batteries (12-week manufacturing)</li>
+                <li>Fabricate mounting structures in Cairns</li>
+                <li>Coordinate barge transport (2-3 loads)</li>
+                <li>Complete biosecurity clearance</li>
+            </ul>
+
+            <h3>Construction (Months 6-8 - Dry Season)</h3>
+            <ul>
+                <li>Site preparation at three locations</li>
+                <li>Install foundation pilings (3m depth)</li>
+                <li>Erect mounting structures at 2.8m height</li>
+                <li>Install 4,500 solar panels (~150/day)</li>
+                <li>Install DC combiner boxes and conduit</li>
+            </ul>
+
+            <h3>Electrical Integration (Months 8-10)</h3>
+            <ul>
+                <li>Position six battery containers on elevated pads</li>
+                <li>Install battery inverters, BMS, climate control, fire suppression</li>
+                <li>Install six solar inverters (250 kW each)</li>
+                <li>Complete AC integration: bus, switches, protection</li>
+                <li>Install Energy Management System</li>
+                <li>Establish satellite communication</li>
+                <li>Complete electrical testing</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Phase 3: Commissioning & Training (Months 9-13)</h2>
+            
+            <p><strong>System Testing:</strong> Energize arrays section by section, test battery cycles at multiple capacities, verify automatic transfer functions, simulate fault conditions, calibrate Energy Management System.</p>
+            
+            <p><strong>Parallel Operation:</strong> Run hybrid system alongside diesel to validate performance under actual demand patterns. Monitor sunny, cloudy, and night operations. Gradually increase reliance as confidence builds.</p>
+
+            <h3>Certificate III Training (200 hours)</h3>
+            <ul>
+                <li>Solar PV systems principles & safety (40 hours)</li>
+                <li>Battery storage operation & maintenance (32 hours)</li>
+                <li>Electrical safety & standards (24 hours)</li>
+                <li>Energy management system operation (16 hours)</li>
+                <li>Troubleshooting & fault diagnosis (32 hours)</li>
+                <li>Remote monitoring & data interpretation (16 hours)</li>
+                <li>Preventive maintenance procedures (24 hours)</li>
+                <li>Emergency response protocols (16 hours)</li>
+            </ul>
+
+            <p>Delivered by TAFE Queensland instructor based on Saibai. Hands-on training using actual system. Scheduled around cultural calendar.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Phase 4: Monitoring & Handover (Months 14-18)</h2>
+            
+            <p><strong>Performance Validation (Months 14-16):</strong> System under full community control. Trained technicians responsible for routine operations. Monitor against targets: 75% renewable, 99.9% uptime, 7.5-hour battery duration. External support available remotely only.</p>
+            
+            <p><strong>Final Handover (Months 17-18):</strong> Complete performance report documenting 3-month validation. Conduct final inspection with electrical safety regulator. Certify completion with Torres Strait Island Regional Council. Transfer all documentation. Conduct handover ceremony. Establish ongoing support agreement for remote monitoring and annual audits.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Maintenance Strategy</h2>
+            
+            <p><strong>Community-Performed:</strong> Quarterly solar panel cleaning, monthly visual inspections, monthly battery checks, weekly dashboard reviews, annual electrical testing.</p>
+            
+            <p><strong>Remote Support:</strong> Remote monitoring enables diagnosis before technician visits. Battery Management System provides early warning. Inverter monitoring identifies underperforming strings.</p>
+            
+            <p><strong>Major Repairs:</strong> Inverter replacement every 10-12 years (community installs with remote guidance). Battery replacement year 15 (~$1.5M from accumulated savings). Storm damage covered by insurance.</p>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="design.html" class="btn-nav">← Previous</a>
+            <a href="costs.html" class="btn-nav">Next: Cost Analysis →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Saibai Island Renewable Energy Project | UTS Engineering Without Borders Challenge</p>
+    </footer>
+</body>
+</html>

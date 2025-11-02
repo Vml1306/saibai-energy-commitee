@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem & Design Criteria - Saibai Island Energy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        nav {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        nav li {
+            margin: 0 10px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .content-section {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #1e3c72;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin: 20px 0 12px 0;
+        }
+        
+        .needs-statement {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe6b3 100%);
+            border: 3px solid #ff9800;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            font-size: 1.05rem;
+        }
+        
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .criteria-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .criteria-card h3 {
+            color: #1e3c72;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .criteria-card p {
+            margin: 8px 0;
+            font-size: 0.95rem;
+        }
+        
+        .criteria-card strong {
+            color: #667eea;
+        }
+        
+        ul {
+            margin: 12px 0 12px 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+            font-size: 0.95rem;
+        }
+        
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-nav {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin: 15px 8px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="project-details.html">Project Details</a></li>
+            <li><a href="background.html">Background</a></li>
+            <li><a href="problem.html" class="active">Problem & Criteria</a></li>
+            <li><a href="solutions.html">Design Solutions</a></li>
+            <li><a href="design.html">Design</a></li>
+            <li><a href="implementation.html">Implementation</a></li>
+            <li><a href="costs.html">Costs</a></li>
+            <li><a href="team.html">Team</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <h1>Problem Definition & Design Criteria</h1>
+        <p>Defining challenges and evaluation standards</p>
+    </div>
+
+    <div class="container">
+        <div class="content-section">
+            <h2>User Needs Statement</h2>
+            
+            <div class="needs-statement">
+                The Saibai Island community needs a reliable, affordable, community-controlled energy system that reduces diesel dependency by ≥70%, withstands flooding and tropical weather, provides local employment through maintenance, and is implemented through genuine Free, Prior, and Informed Consent respecting Ailan Kastom with Traditional Owner decision-making power.
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Problem Dimensions</h2>
+            
+            <p><strong>Technical:</strong> Requires 9,600 kWh daily generation, 600 kW peak demand, baseload 24/7 operation, reliability during wet season low-solar conditions.</p>
+            
+            <p><strong>Environmental:</strong> Location &lt;3m elevation with 15-20 annual floods (1.5m seawater), cyclone winds to 210 km/h, saltwater corrosion, climate change increasing severity.</p>
+            
+            <p><strong>Economic:</strong> $1.2M annual diesel costs unsustainable, high renewable capital costs, must provide lifecycle savings, no perpetual external subsidies.</p>
+            
+            <p><strong>Cultural:</strong> Native Title Act requires FPIC from Traditional Owners. Ailan Kastom emphasizes land connection, collective decision-making, community benefit. Historical imposed projects have failed.</p>
+            
+            <p><strong>Capacity:</strong> External contractor dependency creates vulnerability, no local technical employment, need recognized qualifications not token training.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Design Criteria</h2>
+
+            <div class="criteria-grid">
+                <div class="criteria-card">
+                    <h3>☀️ Renewable Energy Penetration</h3>
+                    <p><strong>Target:</strong> ≥70% annual electricity from renewables (renewable kWh / total kWh).</p>
+                    <p><strong>Justification:</strong> 70%+ provides meaningful diesel reduction delivering economic and environmental benefits while maintaining reliability. Lower percentages fail to address fundamental dependency.</p>
+                    <p><strong>Impact:</strong> Reduces fuel costs, decreases supply vulnerability, demonstrates environmental leadership, ensures critical services reliability.</p>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>🌊 Flood Resilience</h3>
+                    <p><strong>Target:</strong> All infrastructure operates safely during floods up to 2m above ground (accounting for sea level rise).</p>
+                    <p><strong>Justification:</strong> 15-20 annual floods reaching 1.5m necessitate elevated design. Climate projections indicate increasing severity.</p>
+                    <p><strong>Impact:</strong> Reliable power during most vulnerable times when flooding requires water pumps, communications, medical equipment operation.</p>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>🔧 Community Operability</h3>
+                    <p><strong>Target:</strong> Maintainable by community members with Certificate III training, without external contractors for routine operations.</p>
+                    <p><strong>Justification:</strong> Indigenous-operated systems achieve 94% uptime vs 73% external maintenance. Community operators more motivated, respond faster.</p>
+                    <p><strong>Impact:</strong> Seven permanent jobs ($75K+ each), families remain together, community gains pride and confidence in technical capabilities.</p>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>🏛️ Cultural Appropriateness</h3>
+                    <p><strong>Target:</strong> FPIC protocols with Traditional Owners approving all infrastructure locations, retaining decision-making power throughout.</p>
+                    <p><strong>Justification:</strong> Native Title Act legally requires FPIC. Research shows renewable projects only succeed through genuine partnership with community power to modify/reject proposals.</p>
+                    <p><strong>Impact:</strong> Community feels ownership from inception, Traditional Owners maintain sovereignty, local employment respects kinship networks.</p>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>💵 Economic Sustainability</h3>
+                    <p><strong>Target:</strong> Positive lifecycle economics with operational savings exceeding costs over 25 years.</p>
+                    <p><strong>Justification:</strong> Council cannot subsidize perpetually. Solutions requiring ongoing external funding are unsustainable and leave community vulnerable to funding cuts.</p>
+                    <p><strong>Impact:</strong> $500K+ annual savings fund community priorities, reduce electricity costs, create reserves for equipment replacement.</p>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>⚡ System Reliability</h3>
+                    <p><strong>Target:</strong> 99.9% uptime (≤8.76 hours unplanned outages annually) through redundant sources and automatic failover.</p>
+                    <p><strong>Justification:</strong> Critical infrastructure (water, medical, communications) cannot tolerate frequent outages. Power loss creates humanitarian emergencies within hours.</p>
+                    <p><strong>Impact:</strong> Builds community trust in renewables. Medical, water, school, communication systems function without interruption.</p>
+                </div>
+
+                <div class="criteria-card">
+                    <h3>📈 Scalability & Replicability</h3>
+                    <p><strong>Target:</strong> Design adaptable to other Torres Strait communities with different populations. Modular components for phased expansion.</p>
+                    <p><strong>Justification:</strong> 15 inhabited islands face similar challenges. Scalable model enables regional renewable transition, multiplying benefits.</p>
+                    <p><strong>Impact:</strong> Saibai becomes regional leader. Other communities learn from experience. System can expand if demand increases.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="background.html" class="btn-nav">← Previous</a>
+            <a href="solutions.html" class="btn-nav">Next: Solutions →</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Saibai Island Renewable Energy Project | UTS Engineering Without Borders Challenge</p>
+    </footer>
+</body>
+</html>
